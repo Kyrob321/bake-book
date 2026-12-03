@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Anaya's Bake Book</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:wght@600;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f6ecdc;--kraft:#d9b98f;--card:#fffaf1;--ink:#3b2a20;--soft:#86705f;--accent:#c8643b;--sage:#7d9a72;--tape:#f2c9a8;--tape2:#bfd6c0;--line:#e5d2b8}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--paper) radial-gradient(#e9dcc6 1px,transparent 1px) 0 0/14px 14px;color:var(--ink);font:16px/1.45 Nunito,sans-serif;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+header{padding:calc(16px + env(safe-area-inset-top)) 18px 6px;max-width:720px;margin:auto}
+header h1{font:800 1.7rem Fraunces,serif;margin:0}header .hand{font:600 1.3rem Caveat,cursive;color:var(--accent)}
+main{max-width:720px;margin:auto;padding:6px 14px}
+h2{font:800 1.3rem Fraunces,serif;margin:18px 4px 8px}
+.hand{font-family:Caveat,cursive}
+.card{background:var(--card);border-radius:6px;padding:14px;margin:12px 0;box-shadow:0 2px 0 var(--line),0 6px 14px #0000000d;position:relative}
+.tape:before{content:"";position:absolute;top:-10px;left:50%;width:90px;height:22px;margin-left:-45px;background:var(--tape);opacity:.85;transform:rotate(-3deg)}
+.tape.g:before{background:var(--tape2);transform:rotate(2deg)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:var(--card);border-radius:99px;padding:6px 13px;font:600 .95rem Nunito;color:var(--ink);cursor:pointer}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn{background:var(--accent);color:#fff;border:0;border-radius:99px;padding:10px 18px;font:800 1rem Nunito;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--accent);border:1.5px solid var(--accent)}
+.btn.small{padding:6px 12px;font-size:.88rem}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.muted{color:var(--soft)}.small{font-size:.88rem}
+.sugg{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+.polaroid{background:#fff;padding:10px 10px 14px;box-shadow:0 3px 10px #0002;cursor:pointer;transform:rotate(var(--r,0deg));transition:transform .15s}
+.polaroid:hover{transform:rotate(0) scale(1.02)}
+.polaroid .pic{height:110px;display:grid;place-items:center;font-size:56px;background:#f3e6d3}
+.polaroid .pic img{width:100%;height:100%;object-fit:cover}
+.polaroid .cap{font:700 1.35rem Caveat;margin-top:6px;line-height:1.1}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:2px dashed var(--kraft);display:flex;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:5}
+nav button{background:none;border:0;font:700 .78rem Nunito;color:var(--soft);display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;min-width:60px}
+nav button span{font-size:1.45rem}nav button.on{color:var(--accent)}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:14px 8px;padding:14px 8px 4px;background:linear-gradient(transparent calc(100% - 10px),var(--kraft) 0) 0 0/100% 118px}
+.jar{text-align:center;cursor:pointer;user-select:none}
+.jar svg{width:58px;height:74px;display:block;margin:auto}
+.jar div{font-size:.78rem;font-weight:700;line-height:1.1;margin-top:2px}
+.list li{list-style:none;padding:7px 4px;border-bottom:1px dashed var(--line);display:flex;gap:10px;align-items:center}
+.list{padding:0;margin:0}.list li.done span{text-decoration:line-through;color:var(--soft)}
+.list input{width:20px;height:20px;accent-color:var(--accent)}
+.aisle{font:700 1.3rem Caveat;color:var(--accent);margin:10px 0 0}
+input[type=text],input[type=date],input[type=url],textarea,select{width:100%;font:inherit;padding:9px 11px;border:1.5px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+textarea{min-height:70px}
+label.f{display:block;font-weight:700;font-size:.9rem;margin:10px 0 4px}
+.modal{position:fixed;inset:0;background:#3b2a2088;display:none;align-items:flex-end;justify-content:center;z-index:10}
+.modal.show{display:flex}
+.sheet{background:var(--paper);width:100%;max-width:720px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:20px 18px calc(24px + env(safe-area-inset-bottom))}
+.x{float:right;background:none;border:0;font-size:1.6rem;cursor:pointer;color:var(--soft)}
+.stars{font-size:1.6rem;letter-spacing:2px;cursor:pointer;color:#e0a43a}
+.note{background:#fff7b8;padding:10px 12px;font:600 1.25rem Caveat;transform:rotate(-1deg);box-shadow:0 2px 6px #0002;margin:10px 0}
+.wheelwrap{position:relative;width:260px;height:260px;margin:10px auto}
+.wheelwrap canvas{width:100%;height:100%;transition:transform 3.2s cubic-bezier(.17,.67,.12,1)}
+.pointer{position:absolute;top:-6px;left:50%;margin-left:-12px;font-size:28px}
+.toast{position:fixed;bottom:calc(96px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:9px 16px;border-radius:99px;font-weight:700;opacity:0;transition:.3s;z-index:20;pointer-events:none}
+.toast.show{opacity:1}
+.banner{background:var(--tape2);border-radius:6px;padding:10px 14px;font-weight:700}
+.scrap{background:#fffdf7;padding:18px;border:1px solid var(--line);position:relative}
+.scrap img{width:100%;max-height:300px;object-fit:cover;border:8px solid #fff;box-shadow:0 3px 10px #0003;transform:rotate(-2deg)}
+.tag{display:inline-block;background:var(--line);border-radius:99px;padding:1px 9px;font-size:.78rem;font-weight:700;margin:2px}
+.empty{text-align:center;padding:24px;color:var(--soft);font:600 1.3rem Caveat}
+.stat{display:inline-block;text-align:center;margin:8px 14px}.stat b{display:block;font:800 2rem Fraunces}
+</style></head><body>
+<header><h1>Anaya's Bake Book</h1><div class="hand" id="hello">what are we baking today?</div></header>
+<main id="view"></main>
+<nav id="nav"></nav>
+<div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast"></div>
+<input type="file" id="cam" accept="image/*" capture="environment" hidden multiple>
+<input type="file" id="photo" accept="image/*" hidden>
+<script>
+// ---------- starter recipes ----------
+// ing: "qty unit|name" ; aisles via AISLE map
+const STARTER=[
+["choc-chip","Chocolate Chip Cookies","🍪",45,["chocolatey","cozy"],"all",["2.25 cup|flour","1 tsp|baking soda","1 tsp|salt","1 cup|butter","0.75 cup|sugar","0.75 cup|brown sugar","2 |eggs","2 tsp|vanilla","2 cup|chocolate chips"],["Cream butter and both sugars.","Beat in eggs and vanilla.","Mix in flour, soda and salt, then chips.","Scoop and bake 375°F for 9–11 min."]],
+["brownies","Fudgy Brownies","🟫",50,["chocolatey","cozy"],"all",["0.5 cup|butter","1 cup|sugar","2 |eggs","1 tsp|vanilla","0.33 cup|cocoa powder","0.5 cup|flour","0.25 tsp|salt","0.5 cup|chocolate chips"],["Melt butter, stir in sugar.","Beat in eggs and vanilla.","Fold in cocoa, flour, salt and chips.","Bake in 8x8 at 350°F for 25 min."]],
+["banana-bread","Banana Bread","🍌",75,["cozy","fruity"],"all",["3 |bananas","0.33 cup|butter","0.75 cup|brown sugar","1 |eggs","1 tsp|vanilla","1 tsp|baking soda","0.25 tsp|salt","1.5 cup|flour","1 tsp|cinnamon"],["Mash bananas, stir in melted butter.","Mix in sugar, egg, vanilla.","Add soda, salt, cinnamon, flour.","Bake loaf at 350°F for 55–60 min."]],
+["lemon-bars","Lemon Bars","🍋",60,["fruity","fancy"],"spring",["1 cup|butter","0.5 cup|powdered sugar","2 cup|flour","4 |eggs","1.5 cup|sugar","0.5 cup|lemons","0.25 cup|flour"],["Press butter, powdered sugar, 2 cup flour into 9x13; bake 350°F 18 min.","Whisk eggs, sugar, lemon juice, ¼ cup flour.","Pour over crust, bake 20 min.","Cool, dust with powdered sugar."]],
+["pumpkin-bread","Pumpkin Bread","🎃",70,["cozy"],"fall",["1 cup|pumpkin puree","2 |eggs","0.33 cup|oil","1 cup|sugar","1.5 cup|flour","1 tsp|baking soda","2 tsp|pumpkin spice","0.5 tsp|salt"],["Whisk pumpkin, eggs, oil, sugar.","Stir in dry ingredients.","Bake loaf at 350°F for 55 min."]],
+["apple-crisp","Apple Crisp","🍏",55,["fruity","cozy"],"fall",["6 |apples","0.75 cup|brown sugar","0.75 cup|oats","0.5 cup|flour","0.5 cup|butter","1 tsp|cinnamon"],["Slice apples into a dish.","Rub butter into sugar, oats, flour, cinnamon.","Crumble over apples, bake 375°F 40 min."]],
+["snickerdoodles","Snickerdoodles","🌀",40,["cozy"],"winter",["2.75 cup|flour","2 tsp|cream of tartar","1 tsp|baking soda","1 cup|butter","1.5 cup|sugar","2 |eggs","2 tsp|cinnamon"],["Cream butter and sugar, add eggs.","Mix in flour, tartar, soda.","Roll balls in cinnamon sugar.","Bake 400°F for 8–10 min."]],
+["cheesecake","Classic Cheesecake","🍰",120,["fancy"],"all",["1.5 cup|graham crackers","0.33 cup|butter","24 oz|cream cheese","1 cup|sugar","3 |eggs","1 tsp|vanilla","0.5 cup|sour cream"],["Press crumbs + butter into springform.","Beat cream cheese and sugar; add eggs, vanilla, sour cream.","Bake 325°F 55 min, cool in oven.","Chill overnight."]],
+["blueberry-muffins","Blueberry Muffins","🫐",35,["fruity","cozy"],"summer",["2 cup|flour","0.75 cup|sugar","2 tsp|baking powder","0.5 tsp|salt","0.33 cup|oil","1 |eggs","0.75 cup|milk","1.5 cup|blueberries"],["Whisk dry; whisk wet; combine gently.","Fold in blueberries.","Bake 400°F for 20 min."]],
+["sugar-cookies","Cut-Out Sugar Cookies","⭐",90,["fancy","cozy"],"winter",["3 cup|flour","1 tsp|baking powder","1 cup|butter","1 cup|sugar","1 |eggs","1 tsp|vanilla","2 cup|powdered sugar"],["Cream butter and sugar, add egg, vanilla.","Mix in flour, powder; chill 1 hr.","Roll, cut, bake 350°F 8 min.","Ice with powdered sugar glaze."]],
+["cinnamon-rolls","Cinnamon Rolls","🌀",180,["cozy","fancy"],"winter",["4 cup|flour","1 tbsp|yeast","1 cup|milk","0.33 cup|butter","0.5 cup|sugar","2 |eggs","1 cup|brown sugar","2 tbsp|cinnamon","4 oz|cream cheese","1 cup|powdered sugar"],["Make dough with flour, yeast, warm milk, butter, sugar, eggs; rise 1 hr.","Roll out, spread butter, brown sugar, cinnamon.","Roll, slice, rise 30 min.","Bake 350°F 22 min; frost."]],
+["pb-cookies","Peanut Butter Cookies","🥜",25,["cozy"],"all",["1 cup|peanut butter","1 cup|sugar","1 |eggs"],["Mix everything.","Roll, fork-press.","Bake 350°F for 10 min."]],
+["choc-cake","Chocolate Cake","🎂",75,["chocolatey","fancy"],"all",["2 cup|flour","2 cup|sugar","0.75 cup|cocoa powder","2 tsp|baking soda","1 tsp|salt","2 |eggs","1 cup|milk","0.5 cup|oil","1 cup|coffee","1 cup|butter","3 cup|powdered sugar"],["Whisk dry; add eggs, milk, oil, hot coffee.","Bake two 9\" pans 350°F 30 min.","Beat butter, powdered sugar, cocoa for frosting.","Frost when cool."]],
+["mug-cake","5-Minute Mug Cake","☕",5,["chocolatey"],"all",["4 tbsp|flour","3 tbsp|sugar","2 tbsp|cocoa powder","3 tbsp|milk","2 tbsp|oil","1 tbsp|chocolate chips"],["Stir everything in a mug.","Microwave 70–90 sec."]],
+["rice-krispie","Rice Krispie Treats","🍘",15,["cozy"],"all",["3 tbsp|butter","10 oz|marshmallows","6 cup|rice cereal"],["Melt butter and marshmallows.","Stir in cereal, press into pan.","Cool and cut."]],
+["strawberry-shortcake","Strawberry Shortcake","🍓",40,["fruity","fancy"],"summer",["2 cup|flour","0.25 cup|sugar","1 tbsp|baking powder","0.5 cup|butter","0.75 cup|milk","1 lb|strawberries","1 cup|heavy cream"],["Cut butter into flour, sugar, powder; add milk.","Drop biscuits, bake 425°F 14 min.","Slice berries with sugar; whip cream.","Stack and serve."]],
+["oatmeal-raisin","Oatmeal Cookies","🥣",35,["cozy"],"fall",["1 cup|butter","1 cup|brown sugar","2 |eggs","1.5 cup|flour","1 tsp|baking soda","1 tsp|cinnamon","3 cup|oats","1 cup|raisins"],["Cream butter and sugar, add eggs.","Mix flour, soda, cinnamon, then oats, raisins.","Bake 350°F for 11 min."]],
+["tiramisu","No-Bake Tiramisu","☕",30,["fancy","chocolatey"],"all",["8 oz|mascarpone","1 cup|heavy cream","0.5 cup|sugar","24 |ladyfingers","1 cup|coffee","2 tbsp|cocoa powder"],["Whip cream, sugar, mascarpone.","Dip ladyfingers in coffee, layer with cream.","Dust with cocoa; chill 4 hrs."]],
+["peach-cobbler","Peach Cobbler","🍑",60,["fruity","cozy"],"summer",["4 |peaches","1 cup|sugar","1 cup|flour","2 tsp|baking powder","1 cup|milk","0.5 cup|butter","1 tsp|cinnamon"],["Melt butter in dish.","Whisk flour, sugar, powder, milk; pour over.","Top with peaches and cinnamon.","Bake 350°F 45 min."]],
+["macarons","French Macarons","🌸",150,["fancy"],"spring",["1 cup|almond flour","1.75 cup|powdered sugar","3 |eggs","0.25 cup|sugar","0.5 cup|butter"],["Sift almond flour and powdered sugar.","Whip whites with sugar to stiff peaks; fold.","Pipe, rest 30 min, bake 300°F 17 min.","Fill with buttercream."]],
+["carrot-cake","Carrot Cake","🥕",90,["cozy","fancy"],"spring",["2 cup|flour","2 tsp|baking soda","2 tsp|cinnamon","4 |eggs","1.25 cup|oil","2 cup|sugar","3 cup|carrots","8 oz|cream cheese","0.5 cup|butter","3 cup|powdered sugar"],["Whisk eggs, oil, sugar; add dry.","Fold in grated carrots.","Bake 350°F 35 min.","Frost with cream cheese frosting."]],
+["choc-mousse","Chocolate Mousse","🍫",20,["chocolatey","fancy"],"all",["6 oz|chocolate chips","1.5 cup|heavy cream","2 tbsp|sugar","1 tsp|vanilla"],["Melt chocolate with ½ cup cream.","Whip remaining cream, sugar, vanilla.","Fold together; chill 2 hrs."]],
+["gingerbread","Gingerbread Cookies","🧑‍🎄",90,["cozy","fancy"],"winter",["3 cup|flour","1 tsp|baking soda","1 tbsp|ginger","1 tbsp|cinnamon","0.75 cup|butter","0.75 cup|brown sugar","0.5 cup|molasses","1 |eggs"],["Cream butter, sugar, molasses, egg.","Mix in dry; chill 1 hr.","Roll, cut, bake 350°F 9 min."]],
+["key-lime","Key Lime Pie","🥧",45,["fruity","fancy"],"summer",["1.5 cup|graham crackers","0.33 cup|butter","14 oz|condensed milk","0.5 cup|limes","3 |eggs","1 cup|heavy cream"],["Press crust, bake 350°F 10 min.","Whisk condensed milk, yolks, lime juice.","Bake 15 min; chill; top with whipped cream."]],
+["protein-cookies","Protein Cookie Bites","💪",20,["chocolatey"],"all",["1 cup|oats","0.5 cup|peanut butter","0.33 cup|honey","2 scoop|protein powder","0.5 cup|chocolate chips"],["Mix everything.","Roll into balls.","Chill 30 min — no oven."]]
+];
+const AISLE={"Produce":["bananas","lemons","apples","blueberries","strawberries","peaches","carrots","limes"],"Dairy & eggs":["butter","eggs","milk","cream cheese","sour cream","heavy cream","mascarpone"],"Baking aisle":["flour","sugar","brown sugar","powdered sugar","baking soda","baking powder","salt","vanilla","cocoa powder","chocolate chips","yeast","cream of tartar","almond flour","marshmallows","condensed milk","molasses","oil","pumpkin puree"],"Spices":["cinnamon","pumpkin spice","ginger"],"Snacks & cereal":["oats","raisins","graham crackers","rice cereal","ladyfingers","peanut butter","honey"],"Coffee & other":["coffee","protein powder"]};
+const aisleOf=n=>Object.keys(AISLE).find(a=>AISLE[a].includes(n))||"Other";
+const STAPLE_EMOJI={flour:"🌾",sugar:"🍚","brown sugar":"🟤","powdered sugar":"❄️",butter:"🧈",eggs:"🥚",milk:"🥛","chocolate chips":"🍫","cocoa powder":"🟫",vanilla:"🌼","baking soda":"🧂","baking powder":"🧂",salt:"🧂",cinnamon:"🍂",oats:"🥣",yeast:"🍞","heavy cream":"🥛","cream cheese":"🧀",honey:"🍯","peanut butter":"🥜",oil:"🫒",bananas:"🍌",lemons:"🍋",apples:"🍏"};
+const parseIng=s=>{const[a,name]=s.split("|");const m=a.trim().match(/^([\d.]+)?\s*(.*)$/);return{q:parseFloat(m[1])||0,u:(m[2]||"").trim(),n:name.trim().toLowerCase()}};
+const fmtQ=q=>{if(!q)return"";const w=Math.floor(q),f=q-w;const fr=[[.25,"¼"],[.33,"⅓"],[.5,"½"],[.67,"⅔"],[.75,"¾"]].find(x=>Math.abs(x[0]-f)<.04);return f<.04?String(w):fr?(w?w:"")+fr[1]:q.toFixed(2).replace(/0+$/,"")};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+// ---------- state ----------
+const DEFAULT_PANTRY=["flour","sugar","brown sugar","powdered sugar","butter","eggs","milk","vanilla","baking soda","baking powder","salt","cinnamon","chocolate chips","cocoa powder","oats","oil"];
+let S={pantry:Object.fromEntries(DEFAULT_PANTRY.map(n=>[n,3])),someday:[],plan:[],checked:{},custom:[],notes:{},bakes:[],extras:[]};
+const recipes=()=>[...STARTER.map(r=>({id:r[0],name:r[1],emoji:r[2],mins:r[3],moods:r[4],season:r[5],ing:r[6],steps:r[7]})),...S.custom];
+const R=id=>recipes().find(r=>r.id===id);
+let db=null,uid=null,saveT=null,mode="local";
+function save(){try{localStorage.setItem("bakebook",JSON.stringify(S))}catch{}
+ if(db&&uid){clearTimeout(saveT);saveT=setTimeout(()=>{const{bakes,...core}=S;db.doc(`data/users/${uid}/book/core`).set({json:JSON.stringify(core)}).catch(()=>toast("Couldn't save to cloud"))},600)}}
+function saveBake(b){save();if(db&&uid)db.doc(`data/users/${uid}/bakes/${b.id}`).set({json:JSON.stringify(b)}).catch(()=>toast("Photo too big to sync?"))}
+function delBake(id){S.bakes=S.bakes.filter(b=>b.id!==id);save();if(db&&uid)db.doc(`data/users/${uid}/bakes/${id}`).delete().catch(()=>{})}
+try{const l=JSON.parse(localStorage.getItem("bakebook"));if(l)S={...S,...l}}catch{}
+async function initCloud(){try{const c=window.claude;if(!c)return;db=await c.use("db");const u=await c.use("user");if(!db||!u)return;uid=await u.id();if(!uid){db=null;return}
+ const timer=setTimeout(()=>toast("Cloud is slow — using this device"),10000);
+ const core=await db.doc(`data/users/${uid}/book/core`).get();const bs=await db.collection(`data/users/${uid}/bakes`).get();clearTimeout(timer);
+ const cd=core&&(core.data?core.data():core);
+ if(cd&&cd.json){const c2=JSON.parse(cd.json);S={...S,...c2}}else save();
+ const docs=bs?.docs||bs||[];const cloudB=docs.map(d=>{const x=d.data?d.data():d;try{return JSON.parse(x.json)}catch{return null}}).filter(Boolean);
+ if(cloudB.length)S.bakes=cloudB.sort((a,b)=>b.date.localeCompare(a.date));else S.bakes.forEach(b=>saveBake(b));
+ mode="cloud";render()}catch(e){console.warn(e);db=null}}
+setTimeout(initCloud,0);
+
+// ---------- helpers ----------
+const $=s=>document.querySelector(s);
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("show");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("show"),2200)}
+const have=n=>(S.pantry[n]??0)>0;
+const missing=r=>r.ing.map(parseIng).filter(i=>!have(i.n));
+const canBake=r=>missing(r).length===0;
+const SEASON=()=>{const m=new Date().getMonth();return m<2||m==11?"winter":m<5?"spring":m<8?"summer":"fall"};
+const lastBake=id=>S.bakes.find(b=>b.recipe===id);
+async function copy(t,msg="Copied — paste it in a text!"){try{await navigator.clipboard.writeText(t);toast(msg)}catch{openModal(`<button class="x" onclick="closeModal()">×</button><h2>Copy this</h2><textarea style="min-height:200px">${esc(t)}</textarea>`)}}
+function openModal(h){$("#sheet").innerHTML=h;$("#modal").classList.add("show")}
+function closeModal(){$("#modal").classList.remove("show")}
+$("#modal").onclick=e=>{if(e.target.id==="modal")closeModal()};
+
+// ---------- tabs ----------
+const TABS=[["bake","🧁","Bake"],["pantry","🫙","Pantry"],["list","🛒","List"],["journal","📔","Journal"],["recipes","📖","Recipes"]];
+let tab=location.hash.slice(1)||"bake";if(!TABS.some(t=>t[0]===tab))tab="bake";
+window.onhashchange=()=>{const h=location.hash.slice(1);if(TABS.some(t=>t[0]===h)){tab=h;render()}};
+function go(t){location.hash=t}
+function render(){$("#nav").innerHTML=TABS.map(([k,i,l])=>`<button class="${k==tab?"on":""}" onclick="go('${k}')"><span>${i}</span>${l}</button>`).join("");
+ $("#view").innerHTML=({bake:vBake,pantry:vPantry,list:vList,journal:vJournal,recipes:vRecipes})[tab]();window.scrollTo(0,0);after[tab]&&after[tab]()}
+const after={};
+
+// ---------- BAKE ----------
+let mood=null,time=null,onlyHave=false;
+const MOODS=[["chocolatey","🍫"],["fruity","🍓"],["cozy","🧣"],["fancy","✨"]];
+const TIMES=[[30,"≤30 min"],[60,"≤1 hr"],[120,"≤2 hrs"],[999,"all afternoon"]];
+function picks(){let r=recipes().filter(x=>(!mood||x.moods.includes(mood))&&(!time||x.mins<=time)&&(!onlyHave||canBake(x)));
+ const s=SEASON();return r.sort((a,b)=>(b.season==s)-(a.season==s)||missing(a).length-missing(b).length).slice(0,6)}
+function polaroid(r,i){const lb=lastBake(r.id);const m=missing(r).length;
+ return `<div class="polaroid" style="--r:${[-2,1.5,-1,2,-1.5,1][i%6]}deg" onclick="showRecipe('${r.id}')"><div class="pic">${lb&&lb.photo?`<img src="${lb.photo}">`:r.emoji}</div><div class="cap">${esc(r.name)}</div><div class="small muted">${r.mins<60?r.mins+" min":Math.round(r.mins/6)/10+" hr"} · ${m?m+" to buy":"✓ can bake now"}</div></div>`}
+function vBake(){const s=SEASON();const sea=recipes().filter(r=>r.season===s);const nudge=sea[new Date().getDate()%sea.length];
+ return `${nudge?`<div class="banner" onclick="showRecipe('${nudge.id}')" style="cursor:pointer">🍂 It's ${s} — how about <u>${esc(nudge.name)}</u>?</div>`:""}
+ <div class="card tape"><h2 style="margin-top:4px">I'm in the mood for…</h2><div class="chips">${MOODS.map(([m,e])=>`<button class="chip ${mood==m?"on":""}" onclick="mood=mood=='${m}'?null:'${m}';render()">${e} ${m}</button>`).join("")}</div>
+ <h2>I've got…</h2><div class="chips">${TIMES.map(([t,l])=>`<button class="chip ${time==t?"on":""}" onclick="time=time==${t}?null:${t};render()">⏰ ${l}</button>`).join("")}</div>
+ <div class="row" style="margin-top:12px"><button class="chip ${onlyHave?"on":""}" onclick="onlyHave=!onlyHave;render()">🫙 only what I have</button><button class="btn" onclick="spin()">🥄 Spin the whisk</button></div></div>
+ <h2>Try one of these</h2><div class="sugg">${picks().map(polaroid).join("")||`<div class="empty">nothing matches — loosen a filter, or restock the pantry!</div>`}</div>
+ <h2>Someday list ✨</h2><div class="card tape g">${S.someday.length?S.someday.map((x,i)=>`<div class="row" style="justify-content:space-between;border-bottom:1px dashed var(--line);padding:6px 0"><div><b>${esc(x.name)}</b>${x.url&&/^https:\/\//.test(x.url)?` · <a href="${esc(x.url)}" target="_blank" rel="noopener">link</a>`:""}<div class="small muted">${esc(x.note||"")}</div></div><button class="btn small ghost" onclick="S.someday.splice(${i},1);save();render()">done</button></div>`).join(""):`<div class="muted hand" style="font-size:1.2rem">Saw something on TikTok? Save it here for a baking day.</div>`}
+ <div class="row" style="margin-top:10px"><button class="btn small" onclick="addSomeday()">+ Save a bake idea</button></div></div>`}
+function addSomeday(){openModal(`<button class="x" onclick="closeModal()">×</button><h2>Save for someday</h2><label class="f">What is it?</label><input type="text" id="sdn" placeholder="Brown butter blondies"><label class="f">Link (optional)</label><input type="url" id="sdu" placeholder="https://…"><label class="f">Note</label><input type="text" id="sdo" placeholder="from Sam's party"><p><button class="btn" onclick="const n=$('#sdn').value.trim();if(!n)return;S.someday.unshift({name:n,url:$('#sdu').value.trim(),note:$('#sdo').value.trim()});save();closeModal();render()">Save</button></p>`)}
+function spin(){const opts=picks().length?picks():recipes().slice(0,6);const n=Math.min(opts.length,6);const list=opts.slice(0,n);
+ openModal(`<button class="x" onclick="closeModal()">×</button><h2 style="text-align:center">Spin the whisk!</h2><div class="wheelwrap"><div class="pointer">▼</div><canvas id="wh" width="520" height="520"></canvas></div><div id="spinres" class="hand" style="text-align:center;font-size:1.8rem;min-height:2.2rem"></div><p style="text-align:center"><button class="btn" id="spinb">Spin 🥄</button></p>`);
+ const c=$("#wh"),x=c.getContext("2d"),cols=["#f2c9a8","#bfd6c0","#f6e2a6","#e8b8b8","#c9d3ef","#e9d1b5"];
+ list.forEach((r,i)=>{const a0=i/n*2*Math.PI-Math.PI/2,a1=(i+1)/n*2*Math.PI-Math.PI/2;x.beginPath();x.moveTo(260,260);x.arc(260,260,250,a0,a1);x.fillStyle=cols[i%6];x.fill();x.save();x.translate(260,260);x.rotate((a0+a1)/2);x.font="54px serif";x.fillText(r.emoji,150,18);x.restore()});
+ let rot=0;$("#spinb").onclick=()=>{const k=Math.floor(Math.random()*n);rot+=360*5+(360-(k+.5)*360/n)-(rot%360);c.style.transform=`rotate(${rot}deg)`;$("#spinres").textContent="";
+  setTimeout(()=>{$("#spinres").innerHTML=`<a href="#" onclick="showRecipe('${list[k].id}');return false">${list[k].emoji} ${esc(list[k].name)}!</a>`},3300)}}
+
+// ---------- RECIPE ----------
+function showRecipe(id){const r=R(id);if(!r)return;const notes=S.notes[id]||[];const past=S.bakes.filter(b=>b.recipe===id);
+ openModal(`<button class="x" onclick="closeModal()">×</button><h2 style="font-size:1.6rem">${r.emoji} ${esc(r.name)}</h2><div class="muted">${r.mins} min · ${r.moods.map(m=>`<span class="tag">${m}</span>`).join("")}${past.length?` · baked ${past.length}× · last ${"★".repeat(past[0].stars||0)}`:""}</div>
+ ${notes.length?`<div class="note">📌 Next time: ${notes.map(esc).join(" · ")}</div>`:""}
+ <div class="card"><b>Ingredients</b><ul class="list">${r.ing.map(parseIng).map(i=>`<li><span style="flex:1">${fmtQ(i.q)} ${esc(i.u)} ${esc(i.n)}</span>${have(i.n)?"✓":`<span class="tag" style="background:var(--tape)">need</span>`}</li>`).join("")}</ul></div>
+ <div class="card"><b>Steps</b><ol>${r.steps.map(s=>`<li style="margin:4px 0">${esc(s)}</li>`).join("")}</ol></div>
+ <div class="row"><button class="btn" onclick="logBake('${id}')">🎉 I baked this</button><button class="btn ghost" onclick="toggleList('${id}')">${S.plan.includes(id)?"✓ On list":"🛒 Add to list"}</button><button class="btn ghost" onclick="giftCard('${id}')">💌 Gift card</button><button class="btn ghost" onclick="addNote('${id}')">📌 Note</button></div>`)}
+function addNote(id){openModal(`<button class="x" onclick="showRecipe('${id}')">×</button><h2>Note for next time</h2><input type="text" id="nt" placeholder="less sugar, bake 3 min longer"><p><button class="btn" onclick="const v=$('#nt').value.trim();if(v){(S.notes['${id}']=S.notes['${id}']||[]).push(v);save()}showRecipe('${id}')">Pin it</button> <button class="btn ghost" onclick="S.notes['${id}']=[];save();showRecipe('${id}')">Clear old notes</button></p>`)}
+function toggleList(id){S.plan.includes(id)?S.plan=S.plan.filter(x=>x!==id):S.plan.push(id);save();showRecipe(id);toast(S.plan.includes(id)?"Added to grocery list":"Removed")}
+
+// ---------- LOG BAKE ----------
+let pendingPhoto=null,pendingStars=4;
+function logBake(id){const r=R(id);pendingPhoto=null;pendingStars=4;
+ openModal(`<button class="x" onclick="closeModal()">×</button><h2>${r.emoji} How did it go?</h2>
+ <div class="stars" id="st"></div>
+ <label class="f">Photo</label><button class="btn ghost small" onclick="$('#photo').click()">📷 Add photo</button> <span id="phs" class="small muted"></span>
+ <label class="f">One-line verdict</label><input type="text" id="vd" placeholder="gooey middle, crispy edges 🤌">
+ <label class="f">What I changed / next time</label><input type="text" id="ch" placeholder="used half brown sugar">
+ <label class="f">Who loved it</label><input type="text" id="wl" placeholder="Maya, game night crew">
+ <label class="f">Date</label><input type="date" id="dt" value="${new Date().toISOString().slice(0,10)}">
+ <p class="small muted">Ingredients used get taken out of your pantry jars.</p>
+ <button class="btn" onclick="finishBake('${id}')">Add to my journal 📔</button>`);drawStars()}
+function drawStars(){$("#st").innerHTML=[1,2,3,4,5].map(i=>`<span onclick="pendingStars=${i};drawStars()">${i<=pendingStars?"★":"☆"}</span>`).join("")}
+$("#photo").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;pendingPhoto=await shrink(f,640,.7);const p=$("#phs");if(p)p.innerHTML=`<img src="${pendingPhoto}" style="height:48px;vertical-align:middle;border-radius:4px"> added`};
+function shrink(file,max,q){return new Promise(res=>{const img=new Image();img.onload=()=>{const s=Math.min(1,max/Math.max(img.width,img.height));const c=document.createElement("canvas");c.width=img.width*s;c.height=img.height*s;c.getContext("2d").drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(img.src);res(c.toDataURL("image/jpeg",q))};img.src=URL.createObjectURL(file)})}
+function finishBake(id){const r=R(id);const ch=$("#ch").value.trim();
+ const b={id:"b"+Date.now(),recipe:id,name:r.name,emoji:r.emoji,date:$("#dt").value,stars:pendingStars,verdict:$("#vd").value.trim(),changes:ch,loved:$("#wl").value.split(",").map(s=>s.trim()).filter(Boolean),photo:pendingPhoto};
+ if(ch)(S.notes[id]=S.notes[id]||[]).push(ch);
+ r.ing.map(parseIng).forEach(i=>{if(S.pantry[i.n]!=null)S.pantry[i.n]=Math.max(0,S.pantry[i.n]-1)});
+ S.plan=S.plan.filter(x=>x!==id);S.bakes.unshift(b);S.bakes.sort((a,c)=>c.date.localeCompare(a.date));saveBake(b);closeModal();toast("Added to your journal 📔");go("journal");render()}
+
+// ---------- PANTRY ----------
+const LV=["out","low","some","full"];
+function jarSVG(lv,emoji){const h=[0,14,32,50][lv];const col=lv==0?"#e9c9c0":lv==1?"#f2c9a8":"#f6e2a6";
+ return `<svg viewBox="0 0 58 74"><rect x="15" y="2" width="28" height="9" rx="3" fill="#c8643b"/><rect x="7" y="11" width="44" height="60" rx="10" fill="#ffffffaa" stroke="#b99a78" stroke-width="2"/><rect x="9" y="${69-h}" width="40" height="${h}" rx="8" fill="${col}"/><text x="29" y="48" font-size="20" text-anchor="middle">${emoji}</text></svg>`}
+function vPantry(){const items=Object.keys(S.pantry).sort((a,b)=>S.pantry[a]-S.pantry[b]||a.localeCompare(b));const n=recipes().filter(canBake).length;
+ return `<div class="card tape"><div class="row" style="justify-content:space-between"><div><h2 style="margin:0">My pantry shelf</h2><div class="small muted">Tap a jar to change how full it is. Baking empties them for you.</div></div><button class="btn" onclick="$('#cam').click()">📸 Scan pantry</button></div>
+ <div class="shelf">${items.map(k=>`<div class="jar" onclick="cycle('${esc(k)}')">${jarSVG(S.pantry[k],STAPLE_EMOJI[k]||"🫙")}<div>${esc(k)}</div><div class="muted" style="font-weight:600">${LV[S.pantry[k]]}</div></div>`).join("")}</div>
+ <div class="row" style="margin-top:10px"><button class="btn small ghost" onclick="addJar()">+ Add a jar</button><button class="btn small ghost" onclick="shareHave()">💬 Share what I can bake</button></div></div>
+ <div class="card"><b>🫙 You can bake ${n} things right now</b><div class="small muted">${recipes().filter(canBake).map(r=>esc(r.name)).join(" · ")||"Restock a few jars to unlock bakes"}</div></div>`}
+function cycle(k){S.pantry[k]=(S.pantry[k]+3)%4;save();render()}
+function addJar(){openModal(`<button class="x" onclick="closeModal()">×</button><h2>Add a jar</h2><input type="text" id="jn" placeholder="e.g. heavy cream"><p class="small muted">Use the same name a recipe uses so it matches.</p><button class="btn" onclick="const v=$('#jn').value.trim().toLowerCase();if(v){S.pantry[v]=3;save()}closeModal();render()">Add</button>`)}
+function shareHave(){copy("🧁 Things I can bake right now:\n"+recipes().filter(canBake).map(r=>"• "+r.name).join("\n")+"\n\nWho wants some?")}
+// camera scan
+$("#cam").onchange=async e=>{const files=[...e.target.files];e.target.value="";if(!files.length)return;
+ let sample=null;try{sample=await window.claude?.use("sample")}catch{}
+ if(!sample){toast("Scanning needs the app opened on claude.ai");return}
+ openModal(`<h2>👀 Looking at your shelves…</h2><div class="empty">counting sprinkles</div>`);
+ try{const imgs=await Promise.all(files.slice(0,4).map(async f=>{const d=await shrink(f,1200,.8);return await (await fetch(d)).blob()}));
+  const known=[...new Set([...Object.keys(S.pantry),...recipes().flatMap(r=>r.ing.map(i=>parseIng(i).n))])];
+  const out=await sample.json(`You are looking at photos of a home pantry. List baking ingredients you can clearly see. Prefer these exact names when they match: ${known.join(", ")}. For each item give level: 3 full, 2 some, 1 low (only if clearly almost empty). Return JSON: {"items":[{"name":"flour","level":3}]}. Skip non-baking items. Only include items you can actually see.`,{images:imgs,modelTier:"default"});
+  const items=(out&&out.items||[]).filter(i=>i&&i.name).map(i=>({name:String(i.name).toLowerCase().slice(0,40),level:Math.max(1,Math.min(3,+i.level||2))}));
+  reviewScan(items)}catch(err){openModal(`<button class="x" onclick="closeModal()">×</button><h2>Hmm, that didn't work</h2><p>${esc(err.code==="not_granted"?"Scanning wasn't allowed.":err.code==="rate_limited"?"Too many scans — try again in a bit.":"Couldn't read the photo. Try better light, closer up.")}</p>`)}};
+let scanItems=[];
+function reviewScan(items){scanItems=items;openModal(`<button class="x" onclick="closeModal()">×</button><h2>Here's what I spotted</h2><p class="small muted">Untick anything wrong. Things in plain canisters might be missed — add those by hand.</p>
+ ${items.length?`<ul class="list">${items.map((i,k)=>`<li><input type="checkbox" checked id="sc${k}"><span style="flex:1">${STAPLE_EMOJI[i.name]||"🫙"} ${esc(i.name)}</span><select id="sl${k}" style="width:auto">${[3,2,1].map(l=>`<option value="${l}" ${l==i.level?"selected":""}>${LV[l]}</option>`).join("")}</select></li>`).join("")}</ul>
+ <p><button class="btn" onclick="applyScan()">Fill my shelf 🫙</button></p>`:`<div class="empty">I couldn't spot any baking things — try another angle.</div>`}`)}
+function applyScan(){scanItems.forEach((i,k)=>{if($("#sc"+k).checked)S.pantry[i.name]=+$("#sl"+k).value});save();closeModal();render();toast("Shelf updated ✨")}
+
+// ---------- LIST ----------
+function buildList(){const tot={};S.plan.forEach(id=>{const r=R(id);if(!r)return;r.ing.map(parseIng).forEach(i=>{if(have(i.n)&&S.pantry[i.n]>1)return;const k=i.n+"|"+i.u;tot[k]=tot[k]||{...i,q:0,low:have(i.n)};tot[k].q+=i.q})});
+ S.extras.forEach(e=>{tot["x|"+e]={n:e,u:"",q:0,extra:1}});
+ const by={};Object.entries(tot).forEach(([k,v])=>{const a=v.extra?"Other":aisleOf(v.n);(by[a]=by[a]||[]).push([k,v])});
+ const order=[...Object.keys(AISLE),"Other"];return order.filter(a=>by[a]).map(a=>[a,by[a]])}
+function vList(){const L=buildList();
+ return `<div class="card tape"><h2 style="margin-top:4px">Baking plan</h2>${S.plan.length?S.plan.map(id=>{const r=R(id);return r?`<span class="tag" style="font-size:.95rem;padding:4px 10px">${r.emoji} ${esc(r.name)} <a href="#" onclick="S.plan=S.plan.filter(x=>x!=='${id}');save();render();return false">×</a></span>`:""}).join(""):`<div class="muted">Add bakes from any recipe (🛒 Add to list). Amounts combine automatically.</div>`}</div>
+ <div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Grocery list</h2><button class="btn small" onclick="shareList()">💬 Text it</button></div>
+ <div class="small muted">Only what you're missing or low on, in store order.</div>
+ ${L.length?L.map(([a,its])=>`<div class="aisle">${a}</div><ul class="list">${its.map(([k,v])=>`<li class="${S.checked[k]?"done":""}"><input type="checkbox" ${S.checked[k]?"checked":""} onchange="S.checked['${esc(k)}']=this.checked;save();render()"><span>${v.q?fmtQ(v.q)+" "+esc(v.u)+" ":""}${esc(v.n)}${v.low?" <small class='muted'>(running low)</small>":""}</span></li>`).join("")}</ul>`).join(""):`<div class="empty">Nothing to buy 🎉</div>`}
+ <div class="row" style="margin-top:12px"><input type="text" id="ex" placeholder="+ add anything else (sprinkles!)" style="flex:1"><button class="btn small" onclick="const v=$('#ex').value.trim();if(v){S.extras.push(v);save();render()}">Add</button></div>
+ <div class="row" style="margin-top:10px"><button class="btn small ghost" onclick="boughtAll()">🧺 I bought it all — refill jars</button></div></div>`}
+function shareList(){const L=buildList();copy("🛒 Baking grocery list\n"+L.map(([a,its])=>a+":\n"+its.filter(([k])=>!S.checked[k]).map(([k,v])=>"☐ "+(v.q?fmtQ(v.q)+" "+v.u+" ":"")+v.n).join("\n")).join("\n\n"))}
+function boughtAll(){buildList().forEach(([a,its])=>its.forEach(([k,v])=>{if(!v.extra)S.pantry[v.n]=3}));S.checked={};S.extras=[];save();render();toast("Jars refilled 🫙")}
+
+// ---------- JOURNAL ----------
+function vJournal(){const y=new Date().getFullYear();
+ return `<div class="row" style="justify-content:space-between"><h2>My bake journal</h2><button class="btn small" onclick="recap()">✨ ${y} in bakes</button></div>
+ ${S.bakes.length?S.bakes.map((b,i)=>`<div class="card scrap ${i%2?"tape g":"tape"}" style="transform:rotate(${i%2?.6:-.6}deg)">
+  <div class="hand" style="font-size:1.1rem;color:var(--soft)">${new Date(b.date+"T12:00").toLocaleDateString(undefined,{month:"long",day:"numeric",year:"numeric"})}</div>
+  <div style="font:700 2rem Caveat;line-height:1">${b.emoji} ${esc(b.name)}</div><div class="stars" style="cursor:default">${"★".repeat(b.stars)}${"☆".repeat(5-b.stars)}</div>
+  ${b.photo?`<img src="${b.photo}">`:""}
+  ${b.verdict?`<div class="hand" style="font-size:1.5rem;margin-top:8px">"${esc(b.verdict)}"</div>`:""}
+  ${b.changes?`<div class="note">changed: ${esc(b.changes)}</div>`:""}
+  ${b.loved.length?`<div>💛 loved by ${b.loved.map(n=>`<span class="tag">${esc(n)}</span>`).join("")}</div>`:""}
+  <div class="row" style="margin-top:10px"><button class="btn small ghost" onclick="sharePage('${b.id}')">💬 Share page</button><button class="btn small ghost" onclick="showRecipe('${b.recipe}')">📖 Recipe</button><button class="btn small ghost" onclick="if(confirmDel('${b.id}'))0">🗑</button></div></div>`).join(""):`<div class="empty">Your first scrapbook page appears when you tap "I baked this" on a recipe 📔</div>`}`}
+function confirmDel(id){openModal(`<h2>Remove this page?</h2><p>This can't be undone.</p><button class="btn" onclick="delBake('${id}');closeModal();render()">Remove</button> <button class="btn ghost" onclick="closeModal()">Keep it</button>`)}
+const lovedList=()=>{const c={};S.bakes.forEach(b=>b.loved.forEach(n=>c[n]=(c[n]||0)+1));return Object.entries(c).sort((a,b)=>b[1]-a[1])};
+function recap(){const y=String(new Date().getFullYear());const B=S.bakes.filter(b=>b.date.startsWith(y));const cnt={};B.forEach(b=>cnt[b.name]=(cnt[b.name]||0)+1);
+ const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0];const best=[...B].sort((a,b)=>b.stars-a.stars)[0];const fan=lovedList()[0];
+ const txt=`✨ My ${y} in bakes ✨\n🧁 ${B.length} bakes\n🏆 Most baked: ${top?top[0]+" ("+top[1]+"×)":"—"}\n⭐ Best rated: ${best?best.name:"—"}\n💛 Biggest fan: ${fan?fan[0]:"—"}\n🍪 ${new Set(B.map(b=>b.name)).size} different desserts`;
+ openModal(`<button class="x" onclick="closeModal()">×</button><div class="card scrap tape" style="text-align:center"><div class="hand" style="font-size:2.2rem">${y} in bakes</div>
+ <div class="stat"><b>${B.length}</b>bakes</div><div class="stat"><b>${new Set(B.map(b=>b.name)).size}</b>desserts</div>
+ <p>🏆 Most baked: <b>${esc(top?top[0]:"—")}</b><br>⭐ Best rated: <b>${esc(best?best.name:"—")}</b><br>💛 Biggest fan: <b>${esc(fan?fan[0]:"—")}</b></p></div>
+ <div class="row"><button class="btn" onclick='copy(${JSON.stringify(txt).replace(/'/g,"&#39;")})'>💬 Copy to text</button><button class="btn ghost" onclick="saveImg('recap')">🖼 Save image</button></div>`);window._recap=txt}
+function sharePage(id){const b=S.bakes.find(x=>x.id===id);const r=R(b.recipe);
+ const t=`${b.emoji} I baked ${b.name}! ${"★".repeat(b.stars)}\n${b.verdict?`"${b.verdict}"\n`:""}${b.changes?`My tweak: ${b.changes}\n`:""}`;
+ openModal(`<button class="x" onclick="closeModal()">×</button><h2>Share this page</h2><div class="row"><button class="btn" onclick="copy(window._pg)">💬 Copy text</button><button class="btn ghost" onclick="saveImg('bake','${id}')">🖼 Save image</button>${r?`<button class="btn ghost" onclick="giftCard('${r.id}')">💌 Send the recipe</button>`:""}</div>`);window._pg=t}
+// gift card
+function giftText(id){const r=R(id);const notes=S.notes[id]||[];return `💌 ${r.name} — from Anaya's Bake Book\n\nIngredients:\n${r.ing.map(parseIng).map(i=>`• ${fmtQ(i.q)} ${i.u} ${i.n}`.replace(/\s+/g," ")).join("\n")}\n\nSteps:\n${r.steps.map((s,i)=>`${i+1}. ${s}`).join("\n")}${notes.length?`\n\nMy secret tweaks: ${notes.join("; ")}`:""}\n\nHappy baking! 🧁`}
+function giftCard(id){const r=R(id);openModal(`<button class="x" onclick="closeModal()">×</button><div class="card scrap tape"><div class="hand" style="font-size:2rem">💌 ${esc(r.name)}</div><div class="hand" style="font-size:1.2rem;color:var(--soft)">a recipe from Anaya's Bake Book</div><pre style="white-space:pre-wrap;font:15px Nunito">${esc(giftText(id))}</pre></div>
+ <div class="row"><button class="btn" onclick="copy(giftText('${id}'))">💬 Copy to text</button><button class="btn ghost" onclick="saveImg('gift','${id}')">🖼 Save image</button></div>`)}
+// images via canvas
+async function saveImg(kind,id){const c=document.createElement("canvas");c.width=1080;c.height=1350;const x=c.getContext("2d");
+ x.fillStyle="#f6ecdc";x.fillRect(0,0,1080,1350);x.fillStyle="#fffdf7";x.fillRect(60,60,960,1230);x.fillStyle="#f2c9a8";x.save();x.translate(540,60);x.rotate(-.05);x.fillRect(-110,-24,220,48);x.restore();
+ x.fillStyle="#3b2a20";x.textAlign="center";await document.fonts.ready;
+ const wrap=(t,y,font,lh,maxW=860)=>{x.font=font;const words=String(t).split(" ");let line="";for(const w of words){if(x.measureText(line+w).width>maxW){x.fillText(line,540,y);y+=lh;line=""}line+=w+" "}x.fillText(line,540,y);return y+lh};
+ let y=180;
+ if(kind==="recap"){const L=window._recap.split("\n");y=wrap(L[0],y,"700 80px Caveat",90);L.slice(1).forEach(l=>{y=wrap(l,y+20,"600 52px Nunito",64)})}
+ else if(kind==="gift"){const r=R(id);y=wrap("💌 "+r.name,y,"700 84px Caveat",90);y=wrap("from Anaya's Bake Book",y,"600 44px Caveat",60);x.textAlign="left";x.font="34px Nunito";r.ing.map(parseIng).forEach(i=>{x.fillText(`• ${fmtQ(i.q)} ${i.u} ${i.n}`.replace(/\s+/g," "),130,y+=8);y+=40});x.textAlign="center";y+=20;r.steps.forEach((s,i)=>{y=wrap(`${i+1}. ${s}`,y,"30px Nunito",40)});const n=S.notes[id];if(n&&n.length)wrap("📌 "+n.join("; "),y+20,"600 42px Caveat",48)}
+ else{const b=S.bakes.find(q=>q.id===id);y=wrap(b.emoji+" "+b.name,y,"700 84px Caveat",90);y=wrap("★".repeat(b.stars)+"☆".repeat(5-b.stars),y,"50px serif",70);
+  if(b.photo){const im=new Image();await new Promise(r=>{im.onload=r;im.onerror=r;im.src=b.photo});if(im.width){const w=760,h=Math.min(600,w*im.height/im.width);x.fillStyle="#fff";x.fillRect(150,y,780,h+20);x.drawImage(im,160,y+10,w,h);y+=h+80}}
+  if(b.verdict)y=wrap(`"${b.verdict}"`,y,"600 56px Caveat",64);if(b.changes)y=wrap("my tweak: "+b.changes,y+10,"600 46px Caveat",56)}
+ x.font="600 36px Caveat";x.fillStyle="#c8643b";x.fillText("Anaya's Bake Book 🧁",540,1250);
+ const blob=await new Promise(r=>c.toBlob(r,"image/png"));let dl=null;try{dl=await window.claude?.use("downloads")}catch{}
+ if(dl){try{await dl.save({filename:"bake-book.png",data:blob});toast("Saved — send it in a text!")}catch{toast("Save cancelled")}}
+ else openModal(`<button class="x" onclick="closeModal()">×</button><p class="small muted">Press and hold the image to save or share it.</p><img src="${c.toDataURL()}" style="width:100%">`)}
+
+// ---------- RECIPES ----------
+let q="";
+function vRecipes(){const list=recipes().filter(r=>r.name.toLowerCase().includes(q.toLowerCase()));
+ return `<div class="row"><input type="text" placeholder="🔍 search recipes" value="${esc(q)}" oninput="q=this.value;clearTimeout(window._qt);window._qt=setTimeout(()=>{render();const i=document.querySelector('main input');i.focus();i.setSelectionRange(q.length,q.length)},300)" style="flex:1"><button class="btn small" onclick="newRecipe()">+ My recipe</button></div>
+ <div class="sugg" style="margin-top:14px">${list.map(polaroid).join("")}</div>`}
+function newRecipe(){openModal(`<button class="x" onclick="closeModal()">×</button><h2>Add my recipe</h2>
+ <label class="f">Name</label><input type="text" id="rn" placeholder="Grandma's oatmeal bars">
+ <div class="row"><div style="flex:1"><label class="f">Emoji</label><input type="text" id="re" value="🧁"></div><div style="flex:1"><label class="f">Minutes</label><input type="text" id="rm" value="45" inputmode="numeric"></div></div>
+ <label class="f">Mood</label><div class="chips" id="rmo">${MOODS.map(([m,e])=>`<button class="chip" onclick="this.classList.toggle('on')" data-m="${m}">${e} ${m}</button>`).join("")}</div>
+ <label class="f">Ingredients — one per line, like "2 cup flour" or "3 eggs"</label><textarea id="ri" style="min-height:120px"></textarea>
+ <label class="f">Steps — one per line</label><textarea id="rs" style="min-height:100px"></textarea>
+ <p><button class="btn" onclick="saveRecipe()">Save recipe</button></p>`)}
+const UNITS=["cup","cups","tbsp","tsp","oz","lb","g","scoop","stick","sticks"];
+function saveRecipe(){const name=$("#rn").value.trim();if(!name)return toast("Give it a name");
+ const ing=$("#ri").value.split("\n").map(s=>s.trim()).filter(Boolean).map(l=>{const m=l.match(/^([\d.\/ ]+)?\s*(\w+)?\s*(.*)$/);let q=(m[1]||"").trim();q=q.includes("/")?q.split(" ").reduce((s,p)=>s+(p.includes("/")?p.split("/")[0]/p.split("/")[1]:+p),0):parseFloat(q)||0;let u=m[2]||"",n=m[3]||"";if(!UNITS.includes(u.toLowerCase())){n=(u+" "+n).trim();u=""}return `${q||""} ${u.toLowerCase().replace(/s$/,"")}|${n.toLowerCase()}`});
+ const moods=[...document.querySelectorAll("#rmo .on")].map(b=>b.dataset.m);
+ S.custom.push({id:"c"+Date.now(),name,emoji:$("#re").value.trim()||"🧁",mins:+$("#rm").value||45,moods:moods.length?moods:["cozy"],season:"all",ing,steps:$("#rs").value.split("\n").map(s=>s.trim()).filter(Boolean)});save();closeModal();render();toast("Recipe saved 📖")}
+
+render();
+</script></body></html>

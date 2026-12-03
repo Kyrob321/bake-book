@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anaya's Bake Book · Round 1 ideas</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf5ec;--card:#fffaf3;--ink:#3b2a20;--soft:#8a7060;--accent:#c8643b;--sage:#7d9a72;--line:#ead9c4}
+@media(prefers-color-scheme:dark){:root{--bg:#231a15;--card:#2e231c;--ink:#f3e6d6;--soft:#bfa58f;--accent:#e58a5f;--sage:#9dbb91;--line:#4a3a2e}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,sans-serif}
+main{max-width:860px;margin:auto;padding:28px 18px 120px}
+h1,h2{font-family:Fraunces,serif;margin:.2em 0}h1{font-size:2rem}
+.sub{color:var(--soft)}
+.key{background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:12px 16px;margin:18px 0}
+.key b{color:var(--accent)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
+.filters button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:6px 14px;font:inherit;cursor:pointer}
+.filters button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+section{margin-top:30px}section>p{color:var(--soft);margin:.2em 0 10px}
+.opt{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:8px 0;cursor:pointer}
+.opt.sel{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}
+.opt input{width:20px;height:20px;accent-color:var(--accent);flex:none;margin-top:3px}
+.opt h3{margin:0;font-size:1.05rem}.opt p{margin:.2em 0 0;color:var(--soft)}
+.tag{display:inline-block;font-size:.75rem;border-radius:99px;padding:1px 9px;margin-left:6px;background:var(--line);color:var(--ink);vertical-align:2px}
+.tag.ob{background:var(--sage);color:#fff}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:12px 18px;display:flex;gap:12px;align-items:center;justify-content:center}
+.bar button{background:var(--accent);color:#fff;border:0;border-radius:99px;padding:10px 20px;font:700 1rem Nunito;cursor:pointer}
+</style></head><body><main>
+<h1>🧁 Anaya's Bake Book</h1>
+<div class="sub">Round 1: what could it do? Tick what you like, then copy your picks back to chat.</div>
+<div class="key"><b>So far:</b> desserts · cozy and personal · mostly mine, with bits I can share · I bake when I feel like it and have time · fix three hassles: <b>what to bake</b>, <b>grocery lists</b>, <b>keeping track</b> (pantry, changes I made, how it turned out).<br>Ideas run from simple to more ambitious within each group.</div>
+<div class="filters" id="f"><button class="on" data-t="all">All</button><button data-t="quick">Quick win</button><button data-t="fun">Extra cozy</button><button data-t="ob">Outside the box</button></div>
+<div id="list"></div>
+</main>
+<div class="bar"><span id="count">0 picked</span><button id="copy">Copy my picks</button></div>
+<script>
+const G=[
+["Help me pick a bake","For when you feel like baking but don't know what to make.",[
+["Mood + time picker","Tap how much time you have and your mood (chocolatey, fruity, cozy, fancy), and get three bakes from your list.","quick"],
+["\"Bake with what I have\"","Shows only the desserts you can make right now from your pantry. No shopping trip needed.","quick"],
+["Someday list","Save desserts you want to try from anywhere, with a link or a screenshot note, so they're ready when the mood hits.","quick"],
+["Spin the whisk","A cute spinner wheel that picks tonight's bake when you can't decide.","fun"],
+["Seasonal nudges","Suggests desserts for the season and your calendar: pumpkin in fall, a birthday cake the week before a friend's birthday.","fun"]]],
+["Know what's in my pantry","So you stop buying a third bag of brown sugar.",[
+["Tap-to-check pantry","A simple shelf of baking staples. Tap one to mark it \"have\", \"low\" or \"out\".","quick"],
+["Auto-subtract after baking","Mark a bake as done and its ingredients get used up in your pantry.","fun"],
+["Expiry watch","Flags baking soda, yeast or cream that's getting old, and suggests a bake that uses it up.","fun"],
+["Visual pantry shelf","Your pantry drawn as cozy jars that empty as you bake.","ob"]]],
+["Grocery list that writes itself","Pick a bake, get the list.",[
+["One-tap list","Choose a recipe and only the missing ingredients go onto your grocery list.","quick"],
+["Combine several bakes","Planning two or three bakes? The amounts get merged, like \"4 eggs total\".","quick"],
+["Store aisle order","The list is sorted the way you walk the store: produce, dairy, baking aisle.","fun"],
+["Shareable list","Send a link to whoever's at the store, and they tick items off.","fun"]]],
+["Remember every bake","Your baking diary: what you changed and how it turned out.",[
+["Bake log","Each bake gets the date, a photo, a star rating and a one-line verdict.","quick"],
+["\"Next time\" notes","Write changes on the recipe (\"less sugar\", \"bake 3 min longer\"), and they show up next time you make it.","quick"],
+["Recipe versions","Keep v1, v2, v3 of a recipe and see which tweak won.","fun"],
+["Who loved it","Tag friends who tried it, so you know what to bring next game night.","fun"],
+["Year-in-bakes recap","A Spotify-Wrapped-style recap: most-baked dessert, best rating, total cookies.","ob"]]],
+["Outside the box","Odd ideas that make it yours.",[
+["Scrapbook pages","Every bake becomes a cozy journal page with your photo and handwriting-style notes.","ob"],
+["Bake passport","Stamps for each dessert style you try, like Tarts, Choux, Cheesecake, Macarons. Collect them all.","ob"],
+["Gift-a-bake card","Turn a recipe plus your notes into a pretty card to send a friend.","ob"],
+["Recipe from a photo","Snap a cookbook page and it fills in the recipe for you (would use AI).","ob"]]]];
+const picks=new Set();let filt="all";
+function draw(){const L=document.getElementById("list");L.innerHTML="";
+G.forEach(([t,d,os])=>{const v=os.filter(o=>filt=="all"||o[2]==filt);if(!v.length)return;
+const s=document.createElement("section");s.innerHTML=`<h2>${t}</h2><p>${d}</p>`;
+v.forEach(([n,ds,tg])=>{const k=t+" → "+n;const el=document.createElement("label");el.className="opt"+(picks.has(k)?" sel":"");
+el.innerHTML=`<input type="checkbox" ${picks.has(k)?"checked":""}><div><h3>${n}<span class="tag ${tg=="ob"?"ob":""}">${{quick:"Quick win",fun:"Extra cozy",ob:"Outside the box"}[tg]}</span></h3><p>${ds}</p></div>`;
+el.querySelector("input").onchange=e=>{e.target.checked?picks.add(k):picks.delete(k);draw()};s.appendChild(el)});L.appendChild(s)});
+document.getElementById("count").textContent=picks.size+" picked"}
+document.getElementById("f").onclick=e=>{if(!e.target.dataset.t)return;filt=e.target.dataset.t;[...e.currentTarget.children].forEach(b=>b.classList.toggle("on",b==e.target));draw()};
+document.getElementById("copy").onclick=async e=>{const txt="My picks:\n"+[...picks].map(p=>"- "+p).join("\n");try{await navigator.clipboard.writeText(txt);e.target.textContent="Copied!"}catch{e.target.textContent="Copy failed: select text below";const ta=document.createElement("textarea");ta.value=txt;ta.style.cssText="width:100%;height:120px";document.querySelector("main").appendChild(ta)}setTimeout(()=>e.target.textContent="Copy my picks",1800)};
+draw();
+</script></body></html>
